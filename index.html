@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinGuard AI</title>
+<style>body{font-family:system-ui,Arial;margin:0;background:#f1f5f9;color:#0f172a}header{background:linear-gradient(135deg,#991b1b,#1e3a8a);color:#fff;padding:28px}main{max-width:1000px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px #0001}.big{font-size:26px;font-weight:800;color:#b91c1c}label{display:block;margin:10px 0 4px}input,select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px}button{margin-top:14px;background:#b91c1c;color:#fff;border:0;padding:12px 18px;border-radius:9px;font-weight:700}.bar{height:22px;background:#dc2626;border-radius:6px;margin:4px 0 12px}#result{font-size:22px;font-weight:800;margin-top:14px}</style></head>
+<body><header><h1>FinGuard AI</h1><p>Fraud Detection & Risk Intelligence · Synthetic data · By Yashim Ibrahim</p></header><main>
+<section class="grid"><div class="card"><div class="big">5,000</div>Transactions</div>
+<div class="card"><div class="big">157</div>Fraud (3.14%)</div>
+<div class="card"><div class="big">₦29.3M</div>Fraud amount</div>
+<div class="card"><div class="big">0.989</div>Model AUC</div>
+<div class="card"><div class="big">88.9%</div>Recall</div></section>
+<section class="card" style="margin-top:16px"><h2>Fraud Rate by Channel</h2><div id="ch"></div></section>
+<section class="card" style="margin-top:16px"><h2>Fraud Risk Calculator</h2>
+<label>Amount ₦</label><input id="amt" type="number" value="500000">
+<label>Transactions in last hour</label><input id="vel" type="number" value="8">
+<label>Failed attempts</label><input id="fail" type="number" value="3">
+<label>Hour (0-23)</label><input id="hour" type="number" value="2">
+<label>New device?</label><select id="dev"><option value="1">Yes</option><option value="0">No</option></select>
+<label>Foreign location?</label><select id="for"><option value="1">Yes</option><option value="0">No</option></select>
+<button onclick="calc()">Calculate risk</button><div id="result"></div></section>
+<p><a href="https://github.com/SPYNEXT/finguard-ai">GitHub code & data</a></p></main>
+<script>const ch={"POS": {"txns": 891, "fraud": 28, "fraud_pct": 3.14}, "Web": {"txns": 835, "fraud": 27, "fraud_pct": 3.23}, "Agent": {"txns": 834, "fraud": 32, "fraud_pct": 3.84}, "USSD": {"txns": 786, "fraud": 26, "fraud_pct": 3.31}, "ATM": {"txns": 840, "fraud": 26, "fraud_pct": 3.1}, "Mobile App": {"txns": 814, "fraud": 18, "fraud_pct": 2.21}};const mx=Math.max(...Object.values(ch).map(v=>v.fraud_pct));
+document.getElementById('ch').innerHTML=Object.entries(ch).map(([k,v])=>`<div>${k} — ${v.fraud_pct}%</div><div class="bar" style="width:${v.fraud_pct/mx*100}%"></div>`).join('');
+const W=[-6.1469, 2.5721, 1.4932, 1.6187, 1.6918, 2.2809, 3.4514];function calc(){const x=[1,Math.log10(+amt.value)-4,+vel.value/5,+dev.value,+document.getElementById('for').value,+fail.value/3,(+hour.value<=4||+hour.value==23)?1:0];
+const z=x.reduce((a,v,i)=>a+v*W[i],0),p=1/(1+Math.exp(-z));
+result.textContent='Fraud risk: '+(p*100).toFixed(1)+'% — '+(p>=0.6?'High':p>=0.3?'Medium':'Low');}</script></body></html>
