@@ -1,0 +1,84 @@
+{
+  "project": "FinGuard AI \u2013 Fraud Detection & Risk Intelligence",
+  "synthetic": true,
+  "transactions": 5000,
+  "fraud_cases": 157,
+  "fraud_rate_pct": 3.14,
+  "fraud_amount_ngn": 29272307,
+  "flagged": 158,
+  "high_risk": 143,
+  "model": {
+    "type": "Logistic regression, class-weighted, pure Python",
+    "test_auc": 0.989,
+    "precision_pct": 88.9,
+    "recall_pct": 88.9,
+    "weights": [
+      -6.1469,
+      2.5721,
+      1.4932,
+      1.6187,
+      1.6918,
+      2.2809,
+      3.4514
+    ]
+  },
+  "by_channel": {
+    "POS": {
+      "txns": 891,
+      "fraud": 28,
+      "fraud_pct": 3.14
+    },
+    "Web": {
+      "txns": 835,
+      "fraud": 27,
+      "fraud_pct": 3.23
+    },
+    "Agent": {
+      "txns": 834,
+      "fraud": 32,
+      "fraud_pct": 3.84
+    },
+    "USSD": {
+      "txns": 786,
+      "fraud": 26,
+      "fraud_pct": 3.31
+    },
+    "ATM": {
+      "txns": 840,
+      "fraud": 26,
+      "fraud_pct": 3.1
+    },
+    "Mobile App": {
+      "txns": 814,
+      "fraud": 18,
+      "fraud_pct": 2.21
+    }
+  },
+  "by_type": {
+    "Airtime": {
+      "txns": 1017,
+      "fraud": 35,
+      "fraud_pct": 3.44
+    },
+    "Transfer": {
+      "txns": 1000,
+      "fraud": 25,
+      "fraud_pct": 2.5
+    },
+    "Bill Payment": {
+      "txns": 1039,
+      "fraud": 31,
+      "fraud_pct": 2.98
+    },
+    "Withdrawal": {
+      "txns": 936,
+      "fraud": 32,
+      "fraud_pct": 3.42
+    },
+    "Card Payment": {
+      "txns": 1008,
+      "fraud": 34,
+      "fraud_pct": 3.37
+    }
+  }
+}
